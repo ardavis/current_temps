@@ -18,6 +18,10 @@ gem "stimulus-rails"
 gem "jbuilder"
 
 gem "haml-rails"
+gem "dotenv"
+gem "geokit"
+gem 'open-weather-ruby-client'
+
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
@@ -53,7 +57,9 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
   gem "rspec-rails"
+  gem "rspec-its"
   gem "html2haml"
+  gem "factory_bot_rails"
 end
 
 group :development do
