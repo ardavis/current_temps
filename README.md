@@ -1,24 +1,8 @@
-# README
+# Requirements
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
-
-Things you may want to cover:
-
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+[x] Must be done in Ruby on Rails
+[] Accept an address as input
+[] Retrieve forecast data for the given address. This should include, at minimum, the current temperature (Bonus points - Retrieve high/low and/or extended forecast)
+[] Display the requested forecast details to the user
+[] Cache the forecast details for 30 minutes for all subsequent requests by zip codes.
+[] Display indicator if result is pulled from cache. 
