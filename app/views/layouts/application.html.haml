@@ -15,12 +15,13 @@
     = stylesheet_link_tag :app, "data-turbo-track": "reload"
     = javascript_importmap_tags
   %body
-
-    - if notice
-      = notice
-
-    - if alert
-      = alert
+    = render 'shared/navbar'
 
     .container
+      - if notice
+        .alert.alert-success{ role: 'alert' }= notice
+
+      - if alert
+        .alert.alert-danger{ role: 'alert' }= alert
+
       = yield

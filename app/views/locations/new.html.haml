@@ -1,8 +1,11 @@
-%h1 Where do you live?
-%p Let's check the temps where you are.
+.new-location
+  %h1 Where do you live?
+  %p Let's check the temps where you are.
 
-= form_with(model: @location) do |f|
-  = f.label :address
-  = f.text_field :address, placeholder: "1234 Cool St. Awesome Town, ST, 12345"
+  = form_with(model: @location) do |f|
+    .row.form-group
+      = f.label :address, class: "d-none"
+      = f.text_field :address, placeholder: "1234 Cool St. Awesome Town, ST, 12345", class: 'form-control'
 
-  = f.submit
+    .row.form-group
+      .col-12= f.submit "Get My Weather", class: 'btn btn-primary'

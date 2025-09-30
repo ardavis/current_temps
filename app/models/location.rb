@@ -1,5 +1,14 @@
 class Location < ApplicationRecord
 
+  before_validation :set_coords
+
+  validates :address, :lat, :lon, presence: true
+
+  def coordinates
+    return [lat, lon] if lat.present? && lon.present?
+
+    Geokit::Geocoders::GoogleGeocoder.geocode(address).ll.split(',')
+  end
   # Returns the current temperature in Fahrenheit.
   def temperature
     current_weather.temp_f
@@ -19,8 +28,9 @@ class Location < ApplicationRecord
 
   private
 
-  def coordinates
-    Geokit::Geocoders::GoogleGeocoder.geocode(address).ll.split(',')
+  def set_coords
+    self.lat = coordinates.first
+    self.lon = coordinates.last
   end
 
   def current_weather
