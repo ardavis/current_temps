@@ -1,2 +1,22 @@
 %h1 #{@location.address}
 
+%p Latitude: #{@location.lat}
+%p Longitude: #{@location.lon}
+
+.card
+  .card-img-top
+  .card-body
+    %h5.card-title Current Weather
+    %table.table
+      %thead
+        %tr
+          %th{ scope: "col"} Current
+          %th{ scope: "col"} Min
+          %th{ scope: "col"} Max
+      %tbody
+        %tr
+          %td
+            = "#{temp(@location.temperature)} (Feels like #{temp(@location.feels_like)})"
+          %td= temp(@location.min_temperature)
+          %td= temp(@location.max_temperature)
+

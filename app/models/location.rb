@@ -1,6 +1,6 @@
 class Location < ApplicationRecord
 
-  before_validation :set_coords
+  after_initialize :set_coords
 
   validates :address, :lat, :lon, presence: true
 
@@ -29,8 +29,8 @@ class Location < ApplicationRecord
   private
 
   def set_coords
-    self.lat = coordinates.first
-    self.lon = coordinates.last
+    self.lat ||= coordinates.first
+    self.lon ||= coordinates.last
   end
 
   def current_weather
