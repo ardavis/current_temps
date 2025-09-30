@@ -8,7 +8,7 @@ RSpec.describe Location, type: :model do
   let(:expected_temperature) { 98.7 }
   let(:expected_feels_like) { 99.9 }
   let(:expected_max_temperature) { 100.0 }
-  let(:expected_min_temperature) { 98.0 }
+  let(:expected_min_temperature) { 98.0
   let(:current_weather) { double(temp_f: expected_temperature,
                                  feels_like_f: expected_feels_like,
                                  temp_max_f: expected_max_temperature,

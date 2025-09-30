@@ -1,3 +1,8 @@
-%h1 Let's find out what temperature it is at your house!
+%h1 Where do you live?
+%p Let's check the temps where you are.
 
-= form_with()
+= form_with(model: @location) do |f|
+  = f.label :address
+  = f.text_field :address, placeholder: "1234 Cool St. Awesome Town, ST, 12345"
+
+  = f.submit
