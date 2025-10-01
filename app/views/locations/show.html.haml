@@ -7,6 +7,8 @@
   .card-img-top
   .card-body
     %h5.card-title Current Weather
+    - if @cached
+      Retrieved earlier for #{@location.zip}
     %table.table
       %thead
         %tr
@@ -19,4 +21,3 @@
             = "#{temp(@location.temperature)} (Feels like #{temp(@location.feels_like)})"
           %td= temp(@location.min_temperature)
           %td= temp(@location.max_temperature)
-
